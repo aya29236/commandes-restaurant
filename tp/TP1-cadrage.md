@@ -116,7 +116,7 @@ Pour rendre cet objectif mesurable, il faut définir avec le client un ou plusie
 -Gestion des stocks d’ingrédients, fiches techniques/recettes et commandes fournisseurs : la demande mentionne uniquement la gestion des « plats du jour » et le refus des plats indisponibles, jamais les matières premières ni les fournisseurs.
 -Gestion RH et comptabilité générale (plannings des 4 serveurs/2 cuisiniers, congés, paie, déclarations fiscales) : aucune phrase n’évoque la gestion administrative ou comptable du personnel ; seul le suivi de l’activité du restaurant par le propriétaire est demandé.
 -Paiement en ligne / intégration directe avec un TPE bancaire externe : la demande parle uniquement de « gérer les additions » sans mentionner de paiement à distance ni de connexion bancaire.
-*des points ouverts:*
+**des points ouverts:**
 -Réservation de tables à l’avance (18 tables) : non mentionnée, donc à clarifier avec le client plutôt qu’à exclure sans confirmation.
 -Commande à emporter à distance (téléphone ou en ligne) et livraison : comme le texte cite les « commandes à emporter », il faut demander au client comment elles sont prises au lieu de supposer qu’elles sont exclues ou incluses.
 
