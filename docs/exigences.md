@@ -1,4 +1,3 @@
-# Exigences — Restaurant : prise des commandes en salle (v2)
 
 **Sujet :** Sujet 22 — Restaurant : prise des commandes en salle (`commandes-restaurant/`)  
 **Sources :** Demande initiale (P1–P14) et Réponses du client (R1–R14)

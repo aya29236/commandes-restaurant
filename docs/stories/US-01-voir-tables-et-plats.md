@@ -6,7 +6,7 @@ afin d’informer les clients dès leur arrivée et d’éviter de proposer un p
 **Exigences liées :** REQ-F-08, RM-05, RM-06
 
 ## Critères d'acceptation
-- [ ] Étant donné que la table T4 est libre (4 places), que le plat de la carte « Salade tunisienne » est marqué épuisé et qu’il reste 5 portions de « Couscous agneau », quand je consulte la disponibilité, alors T4 apparaît libre, « Salade tunisienne » est indiqué épuisé et « Couscous agneau » affiche 5 portions restantes.
+- [x] Étant donné que la table T4 est libre (4 places), que le plat de la carte « Salade tunisienne » est marqué épuisé et qu’il reste 5 portions de « Couscous agneau », quand je consulte la disponibilité, alors T4 apparaît libre, « Salade tunisienne » est indiqué épuisé et « Couscous agneau » affiche 5 portions restantes.
 
 ## Questions ouvertes
 - Aucune pour l'instant.
