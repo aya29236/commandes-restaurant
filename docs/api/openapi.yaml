@@ -1,0 +1,276 @@
+openapi: 3.0.3
+info:
+  title: Restaurant — Prise des commandes en salle
+  version: 1.0.0
+  description: Contrat d'API des 3 User Stories sélectionnées (US-01, US-02 et story principale US-03).
+
+paths:
+  /disponibilites:
+    get:
+      summary: Consulter la disponibilité des tables et des plats (US-01)
+      parameters:
+        - name: categorie
+          in: query
+          required: false
+          description: Filtre optionnel sur la catégorie de plat
+          schema:
+            type: string
+            enum: [entree, plat, boisson]
+            example: plat
+      responses:
+        "200":
+          description: État des tables et disponibilité des plats
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Disponibilites"
+        "400":
+          description: Paramètre de filtre invalide
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Erreur"
+
+  /tables/ouvertures:
+    post:
+      summary: Ouvrir une table (US-02)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DemandeOuvertureTable"
+      responses:
+        "201":
+          description: Table ouverte avec le nombre de couverts
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Table"
+        "400":
+          description: Nombre de couverts invalide (inférieur à 1 ou supérieur aux places de la table)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Erreur"
+        "409":
+          description: Table déjà ouverte ou introuvable
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Erreur"
+
+  /commandes:
+    post:
+      summary: Saisir et envoyer une commande (US-03 — story principale)
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: "#/components/schemas/DemandeCommande"
+      responses:
+        "201":
+          description: Commande enregistrée et transmise en cuisine
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Commande"
+        "400":
+          description: Demande refusée par une règle métier (lundi fermé, coupure cuisine 14h30/22h30, table non ouverte ou ouverte par un autre serveur)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Erreur"
+        "409":
+          description: Conflit avec l'état actuel des plats (plat de la carte épuisé, stock insuffisant, réserve des 3 dernières portions pour la salle)
+          content:
+            application/json:
+              schema:
+                $ref: "#/components/schemas/Erreur"
+
+components:
+  schemas:
+    Table:
+      type: object
+      properties:
+        numero:
+          type: integer
+          example: 4
+        places:
+          type: integer
+          example: 4
+        couverts:
+          type: integer
+          example: 3
+        statut:
+          type: string
+          enum: [libre, ouverte]
+          example: ouverte
+        serveurNom:
+          type: string
+          nullable: true
+          example: Ali
+
+    PlatDisponibilite:
+      type: object
+      properties:
+        nom:
+          type: string
+          example: Couscous agneau
+        categorie:
+          type: string
+          enum: [entree, plat, boisson]
+          example: plat
+        prix:
+          type: number
+          format: float
+          example: 18.0
+        estPlatDuJour:
+          type: boolean
+          example: true
+        portionsRestantes:
+          type: integer
+          nullable: true
+          example: 5
+        epuise:
+          type: boolean
+          example: false
+
+    Disponibilites:
+      type: object
+      properties:
+        tables:
+          type: array
+          items:
+            $ref: "#/components/schemas/Table"
+        plats:
+          type: array
+          items:
+            $ref: "#/components/schemas/PlatDisponibilite"
+
+    DemandeOuvertureTable:
+      type: object
+      required: [tableNumero, serveurNom, couverts]
+      properties:
+        tableNumero:
+          type: integer
+          example: 4
+        serveurNom:
+          type: string
+          example: Ali
+        couverts:
+          type: integer
+          example: 3
+
+    LigneDemandeCommande:
+      type: object
+      required: [platNom, quantite]
+      properties:
+        platNom:
+          type: string
+          example: Couscous agneau
+        quantite:
+          type: integer
+          minimum: 1
+          example: 1
+
+    DemandeCommande:
+      type: object
+      required: [type, serveurNom, dateHeure, lignes]
+      properties:
+        type:
+          type: string
+          enum: [sur_place, a_emporter]
+          example: sur_place
+        tableNumero:
+          type: integer
+          nullable: true
+          example: 4
+        serveurNom:
+          type: string
+          example: Ali
+        dateHeure:
+          type: string
+          format: date-time
+          example: "2027-03-02T12:45:00"
+        clientTelephone:
+          type: string
+          nullable: true
+          example: "22111000"
+        lignes:
+          type: array
+          minItems: 1
+          items:
+            $ref: "#/components/schemas/LigneDemandeCommande"
+
+    LigneCommande:
+      type: object
+      properties:
+        platNom:
+          type: string
+          example: Couscous agneau
+        quantite:
+          type: integer
+          example: 1
+        prixUnitaire:
+          type: number
+          format: float
+          example: 18.0
+        statut:
+          type: string
+          enum: [en_attente, commencee, annulee_avant_debut, annulee_apres_debut]
+          example: en_attente
+
+    Commande:
+      type: object
+      properties:
+        id:
+          type: integer
+          example: 101
+        type:
+          type: string
+          enum: [sur_place, a_emporter]
+          example: sur_place
+        tableNumero:
+          type: integer
+          nullable: true
+          example: 4
+        serveurNom:
+          type: string
+          example: Ali
+        dateHeure:
+          type: string
+          format: date-time
+          example: "2027-03-02T12:45:00"
+        service:
+          type: string
+          enum: [midi, soir]
+          example: midi
+        remiseFormule:
+          type: number
+          format: float
+          example: 4.0
+        remiseFidelite:
+          type: number
+          format: float
+          example: 2.4
+        total:
+          type: number
+          format: float
+          example: 21.6
+        statut:
+          type: string
+          enum: [en_cours, payee]
+          example: en_cours
+        lignes:
+          type: array
+          items:
+            $ref: "#/components/schemas/LigneCommande"
+
+    Erreur:
+      type: object
+      properties:
+        message:
+          type: string
+          example: La cuisine ne prend plus de commandes à partir de 14h30.
